@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/shop.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 import '../../widgets/shop_tile.dart';
 
@@ -37,7 +37,7 @@ class _ShopListPageState extends State<ShopListPage> {
           IconButton(
             tooltip: 'แจ้งเตือน',
             icon: const Icon(Icons.notifications_outlined),
-            onPressed: () => linkInCh4(context, '/notifications'),
+            onPressed: () => context.go('/notifications'), // สลับไปแท็บแจ้งเตือน
           ),
         ],
       ),
@@ -99,7 +99,7 @@ class _ShopListPageState extends State<ShopListPage> {
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, i) => ShopTile(
                       shop: shops[i],
-                      onTap: () => linkInCh4(context, '/shops/${shops[i].id}'),
+                      onTap: () => context.push('/shop/${shops[i].id}'), // ซ้อนหน้า กด Back กลับได้
                     ),
                   ),
                 );

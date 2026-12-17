@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/app_notification.dart';
 import '../../utils/format.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 
 /// [ทุกสิทธิ์] กล่องข้อความแจ้งเตือน
@@ -23,14 +23,13 @@ class _NotificationsPageState extends State<NotificationsPage> {
     if (mounted) setState(() => _version++);
   }
 
-  void _open(AppNotification n) {
-    Repo.instance.markNotificationRead(n.id);
+  Future<void> _open(AppNotification n) async {
+    await Repo.instance.markNotificationRead(n.id);
     final cardId = n.data['membership_id'];
-    if (cardId != null) {
-      linkInCh4(context, '/cards/$cardId');
-    } else {
-      setState(() => _version++);
+    if (cardId != null && mounted) {
+      await context.push('/card/$cardId'); // แจ้งเตือนเรื่องแต้ม → เปิดบัตรใบนั้น
     }
+    if (mounted) setState(() => _version++);
   }
 
   IconData _icon(String type) => switch (type) {

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
+import '../../models/program.dart';
 import '../../models/results.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 
 /// [ผู้ขาย] กติกาสะสมแต้มของร้าน
@@ -18,8 +19,9 @@ class ProgramsPage extends StatefulWidget {
 class _ProgramsPageState extends State<ProgramsPage> {
   int _version = 0;
 
-  void _openForm([Object? program]) {
-    linkInCh4(context, '/seller/shops/${widget.shopId}/programs/form');
+  Future<void> _openForm([Program? program]) async {
+    final saved = await context.push<bool>('/seller/shops/${widget.shopId}/programs/form', extra: program);
+    if (saved == true && mounted) setState(() => _version++);
   }
 
   Future<void> _delete(int id, String name) async {

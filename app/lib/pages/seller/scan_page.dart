@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../widgets/coming_soon.dart';
 
 /// [ผู้ขาย] รับรหัสสมาชิกจากลูกค้า
 /// บท 3: กรอกรหัสด้วยมือ · บท 6: สแกน QR ด้วยกล้อง (mobile_scanner + permission)
@@ -24,7 +24,7 @@ class _ScanPageState extends State<ScanPage> {
   void _found(String code) {
     final c = code.trim().toUpperCase();
     if (c.isEmpty) return;
-    linkInCh4(context, '/seller/shops/${widget.shopId}/grant/$c');
+    context.push('/seller/shops/${widget.shopId}/grant/$c');
   }
 
   @override

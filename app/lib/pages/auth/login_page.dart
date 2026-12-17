@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/loyalty_repository.dart';
-import '../../models/member.dart';
-import '../../widgets/coming_soon.dart';
+import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
 import 'auth_header.dart';
 
@@ -32,9 +32,9 @@ class _LoginPageState extends State<LoginPage> {
     FocusScope.of(context).unfocus(); // ปิดคีย์บอร์ด
     setState(() => _loading = true);
     try {
-      final me = await Repo.instance.login(_email.text, _pass.text);
-      if (!mounted) return;
-      showMessage(context, 'ยินดีต้อนรับ ${me.name} (${me.role.label})');
+      final auth = context.read<AuthState>();
+      await auth.login(_email.text.trim(), _pass.text);
+      // ไม่ต้องสั่งเปลี่ยนหน้าเอง: GoRouter ฟัง AuthState แล้ว redirect ไปหน้าแรกตามสิทธิ์
     } catch (e) {
       if (mounted) showMessage(context, '$e', error: true);
     } finally {
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () => linkInCh4(context, '/forgot'),
+                        onPressed: () => context.push('/forgot'),
                         child: const Text('ลืมรหัสผ่าน?'),
                       ),
                     ),
@@ -95,7 +95,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     const SizedBox(height: 12),
                     OutlinedButton(
-                      onPressed: () => linkInCh4(context, '/register'),
+                      onPressed: () => context.push('/register'),
                       child: const Text('สมัครสมาชิกใหม่'),
                     ),
                   ],

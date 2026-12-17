@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/member.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 
 /// [ผู้ดูแลระบบ] ผู้ใช้ทั้งหมด ค้นหา/กรองตามสิทธิ์
@@ -73,7 +73,10 @@ class _UsersPageState extends State<UsersPage> {
                       subtitle: Text('${u.email}\n${u.role.label} · ${u.memberCode}'),
                       isThreeLine: true,
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => linkInCh4(context, '/admin/users/${u.id}'),
+                      onTap: () async {
+                        final changed = await context.push<bool>('/admin/users/${u.id}', extra: u);
+                        if (changed == true && mounted) setState(() => _version++);
+                      },
                     );
                   },
                 );

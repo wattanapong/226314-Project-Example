@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/member.dart';
+import '../../state/auth_state.dart';
 import '../../widgets/async_view.dart';
 import '../../widgets/common.dart';
 
@@ -42,8 +44,9 @@ class _ProfileFormState extends State<_ProfileForm> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await Repo.instance.updateProfile(name: _name.text.trim(), phone: _phone.text.trim());
+      final updated = await Repo.instance.updateProfile(name: _name.text.trim(), phone: _phone.text.trim());
       if (!mounted) return;
+      context.read<AuthState>().updateUser(updated); // หน้าโปรไฟล์ที่ watch อยู่จะ rebuild เอง
       showMessage(context, 'บันทึกแล้ว');
       Navigator.maybePop(context, true);
     } catch (e) {

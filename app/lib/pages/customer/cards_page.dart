@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/loyalty_card.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 import '../../widgets/stamp_progress.dart';
 
@@ -20,7 +20,7 @@ class CardsPage extends StatelessWidget {
           IconButton(
             tooltip: 'QR สมาชิก',
             icon: const Icon(Icons.qr_code_2),
-            onPressed: () => linkInCh4(context, '/qr'),
+            onPressed: () => context.push('/qr'),
           ),
         ],
       ),
@@ -41,7 +41,7 @@ class CardsPage extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, i) => LoyaltyCardTile(
                 card: cards[i],
-                onTap: () => linkInCh4(context, '/cards/${cards[i].id}'),
+                onTap: () => context.push('/card/${cards[i].id}'),
               ),
             ),
           );

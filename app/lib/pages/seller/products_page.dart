@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
+import '../../models/product.dart';
 import '../../models/results.dart';
 import '../../utils/format.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 
 /// [ผู้ขาย] รายการสินค้าของร้าน (ลบด้วยการปัด)
@@ -19,8 +20,10 @@ class ProductsPage extends StatefulWidget {
 class _ProductsPageState extends State<ProductsPage> {
   int _version = 0;
 
-  void _openForm([Object? product]) {
-    linkInCh4(context, '/seller/shops/${widget.shopId}/products/form');
+  /// ส่ง product ผ่าน extra (null = เพิ่มใหม่) แล้วรอผลจากฟอร์ม
+  Future<void> _openForm([Product? product]) async {
+    final saved = await context.push<bool>('/seller/shops/${widget.shopId}/products/form', extra: product);
+    if (saved == true && mounted) setState(() => _version++);
   }
 
   @override

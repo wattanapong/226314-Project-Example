@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/loyalty_repository.dart';
 import '../../models/admin_stats.dart';
 import '../../utils/format.dart';
 import '../../widgets/async_view.dart';
-import '../../widgets/coming_soon.dart';
 import '../../widgets/common.dart';
 
 /// [ผู้ดูแลระบบ] ภาพรวมระบบ
@@ -20,7 +20,7 @@ class AdminHomePage extends StatelessWidget {
           IconButton(
             tooltip: 'ส่งประกาศ',
             icon: const Icon(Icons.campaign_outlined),
-            onPressed: () => linkInCh4(context, '/admin/broadcast'),
+            onPressed: () => context.push('/admin/broadcast'),
           ),
         ],
       ),
@@ -44,7 +44,7 @@ class AdminHomePage extends StatelessWidget {
                   StatCard(label: 'ร้านที่เปิด', value: number(s.shopsApproved), icon: Icons.check_circle, color: Colors.green),
                   InkWell(
                     borderRadius: BorderRadius.circular(16),
-                    onTap: () => linkInCh4(context, '/admin/shops'),
+                    onTap: () => context.go('/admin/shops'), // ไปแท็บร้านค้า
                     child: StatCard(label: 'ร้านรออนุมัติ', value: number(s.shopsPending), icon: Icons.pending_actions, color: Colors.orange),
                   ),
                   StatCard(label: 'บัตรสะสมแต้ม', value: number(s.cards), icon: Icons.style),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/loyalty_repository.dart';
+import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
 import 'auth_header.dart';
 
@@ -36,9 +37,8 @@ class _RegisterPageState extends State<RegisterPage> {
     }
     setState(() => _loading = true);
     try {
-      final me = await Repo.instance.register(name: _name.text.trim(), email: _email.text.trim(), pass: _pass.text);
-      if (!mounted) return;
-      showMessage(context, 'สมัครสำเร็จ ยินดีต้อนรับ ${me.name}');
+      await context.read<AuthState>().register(name: _name.text.trim(), email: _email.text.trim(), pass: _pass.text);
+      // สมัครสำเร็จ = login แล้ว → router พาไปหน้าแรกเอง
     } catch (e) {
       if (mounted) showMessage(context, '$e', error: true);
     } finally {

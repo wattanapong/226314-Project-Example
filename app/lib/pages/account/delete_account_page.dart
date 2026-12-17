@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/loyalty_repository.dart';
+import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
 
 /// [ทุกสิทธิ์] ลบบัญชีถาวร (Google Play กำหนดให้แอปที่มีการสมัครสมาชิกต้องมี)
@@ -28,9 +29,10 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
     if (!ok) return;
     setState(() => _loading = true);
     try {
-      await Repo.instance.deleteAccount(_pass.text);
-      if (!mounted) return;
-      showMessage(context, 'ลบบัญชีเรียบร้อยแล้ว');
+      final messenger = ScaffoldMessenger.of(context);
+      await context.read<AuthState>().deleteAccount(_pass.text);
+      // AuthState.user = null → router พากลับหน้า Login เอง
+      messenger.showSnackBar(const SnackBar(content: Text('ลบบัญชีเรียบร้อยแล้ว')));
     } catch (e) {
       if (mounted) showMessage(context, '$e', error: true);
     } finally {
