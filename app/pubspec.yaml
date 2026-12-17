@@ -14,6 +14,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   go_router: ^17.0.0   # บท 4: นำทางด้วย URL
   provider: ^6.1.5     # บท 4: แชร์ state (ผู้ใช้ที่ login) ทั้งแอป
+  dio: ^5.9.0          # บท 5: เรียก REST API
+  flutter_secure_storage: ^11.2.0 # บท 5: เก็บ token แบบเข้ารหัส
 
 dev_dependencies:
   flutter_test:

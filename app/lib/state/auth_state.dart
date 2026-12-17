@@ -15,11 +15,22 @@ class AuthState extends ChangeNotifier {
   bool get initializing => _initializing;
   Role? get role => _user?.role;
 
-  /// เรียกครั้งเดียวตอนเปิดแอป: ตรวจว่าเคย login ค้างไว้หรือไม่
-  /// บท 4: ข้อมูลจำลองยังไม่จำการ login · บท 5: อ่าน token จาก secure storage
+  /// เรียกครั้งเดียวตอนเปิดแอป: มี token ที่ยังใช้ได้ → เข้าแอปได้เลยไม่ต้อง login
   Future<void> init() async {
-    await Future.delayed(const Duration(milliseconds: 800)); // ให้เห็นหน้า Splash
+    try {
+      _user = await Repo.instance.restoreSession();
+    } catch (e) {
+      debugPrint('restore session failed: $e'); // ไม่มีเน็ต/ token หมดอายุ → ไปหน้า Login
+      _user = null;
+    }
     _initializing = false;
+    notifyListeners();
+  }
+
+  /// ApiClient เรียกเมื่อ server ตอบ 401 ระหว่างใช้งาน (token หมดอายุ)
+  void sessionExpired() {
+    if (_user == null) return; // เช่น login ผิด ไม่ต้องทำอะไร
+    _user = null;
     notifyListeners();
   }
 

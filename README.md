@@ -45,3 +45,11 @@ cd app
 fvm install && fvm flutter pub get
 fvm flutter run
 ```
+
+## Server (ตั้งแต่ tag `ch5-api`)
+แอปเรียก `https://mobile.antcv.org` (ดู [server/API.md](server/API.md)) – รัน server บนเครื่องตัวเองได้ตาม [server/README.md](server/README.md)
+```bash
+fvm flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000   # Emulator → localhost ของคอมพิวเตอร์
+fvm flutter run --dart-define=USE_MOCK=true                        # ไม่ต่อ server ใช้ข้อมูลจำลอง
+```
+บัญชีทดลอง: `admin@mobile.antcv.org / admin226314` · `seller@mobile.antcv.org / seller226314` · `mobileinfo@cpe.ict.up.ac.th / mobile226314`

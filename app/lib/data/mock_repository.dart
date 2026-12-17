@@ -144,6 +144,9 @@ class MockRepository implements LoyaltyRepository {
 
   // ---------- Auth ----------
   @override
+  Future<Member?> restoreSession() async => _current; // ข้อมูลจำลองไม่จำการ login ข้ามการเปิดแอป
+
+  @override
   Future<Member> login(String email, String pass) async {
     await _wait();
     final user = _users.where((u) => u.email == email.trim().toLowerCase()).firstOrNull;

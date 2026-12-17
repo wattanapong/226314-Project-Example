@@ -11,10 +11,12 @@ import 'mock_repository.dart';
 
 /// สัญญา (interface) ของแหล่งข้อมูลทั้งหมดในแอป
 /// - บท 3: MockRepository (ข้อมูลจำลอง)
-/// - บท 5: ApiRepository (เรียก https://mobile.antcv.org)
+/// - บท 5: ApiRepository (เรียก https://mobile.antcv.org) – สลับใน main.dart
 /// หน้าจอเรียกผ่าน Repo.instance เท่านั้น จึงสลับแหล่งข้อมูลได้โดยไม่แก้หน้าจอ
 abstract class LoyaltyRepository {
   // ---------- Auth ----------
+  /// เปิดแอปครั้งถัดไป: ถ้ามี token ที่ยังใช้ได้ คืนข้อมูลผู้ใช้ (ไม่ต้อง login ใหม่)
+  Future<Member?> restoreSession();
   Future<Member> login(String email, String pass);
   Future<Member> register({required String name, required String email, required String pass});
   /// คืนข้อความจาก server (โหมดพัฒนาอาจมีรหัส dev_code ต่อท้าย)
