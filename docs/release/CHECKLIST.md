@@ -35,7 +35,7 @@ fvm flutter run --release   # ทดสอบบนมือถือจริ�
 |---|---|---|---|
 | ชื่อ, อีเมล, เบอร์โทร | Personal info | Collected | Account management |
 | ประวัติแต้ม/การแลกรางวัล | App activity → Other actions | Collected | App functionality |
-| FCM token | Device or other IDs | Collected | App functionality (แจ้งเตือน) |
+| FCM installation ID (FID) | Device or other IDs | Collected | App functionality (แจ้งเตือน) |
 | กล้อง | ไม่เก็บภาพ (ใช้สแกน QR ในเครื่อง) | Not collected | – |
 - เข้ารหัสระหว่างส่ง (HTTPS): ใช่ · ผู้ใช้ขอลบข้อมูลได้: ใช่
 
