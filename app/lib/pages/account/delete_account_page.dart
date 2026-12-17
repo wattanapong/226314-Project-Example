@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../config.dart';
 import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
 
@@ -58,6 +59,8 @@ class _DeleteAccountPageState extends State<DeleteAccountPage> {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          const Text('ลบผ่านเว็บได้ที่ $accountDeletionUrl', style: TextStyle(fontSize: 12)),
           const SizedBox(height: 16),
           TextField(
             controller: _pass,

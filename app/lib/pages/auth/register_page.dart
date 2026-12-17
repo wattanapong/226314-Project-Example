@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../config.dart';
 import '../../state/auth_state.dart';
 import '../../widgets/common.dart';
 import 'auth_header.dart';
@@ -96,6 +98,10 @@ class _RegisterPageState extends State<RegisterPage> {
                       value: _accept,
                       onChanged: (v) => setState(() => _accept = v ?? false),
                       title: const Text('ยอมรับนโยบายความเป็นส่วนตัว'),
+                      subtitle: InkWell(
+                        onTap: () => launchUrl(Uri.parse(privacyPolicyUrl), mode: LaunchMode.externalApplication),
+                        child: Text('อ่านนโยบาย', style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline)),
+                      ),
                       controlAffinity: ListTileControlAffinity.leading,
                     ),
                     const SizedBox(height: 8),

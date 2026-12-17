@@ -1,0 +1,8 @@
+# บท 8: คัดลอกเป็น android/key.properties แล้วแก้ค่า (ห้าม commit key.properties และไฟล์ .jks)
+# สร้าง keystore:
+#   keytool -genkey -v -keystore %USERPROFILE%\upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storePassword=<รหัสผ่าน keystore>
+keyPassword=<รหัสผ่าน key>
+keyAlias=upload
+# Windows ใช้ \\ เช่น C:\\Users\\<user>\\upload-keystore.jks  ·  macOS: /Users/<user>/upload-keystore.jks
+storeFile=C:\\Users\\<user>\\upload-keystore.jks

@@ -1,3 +1,6 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -9,6 +12,13 @@ plugins {
 // (ไฟล์นี้ไม่อยู่ใน git – ดาวน์โหลดจาก Firebase Console หรือรัน flutterfire configure)
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+}
+
+// บท 8: อ่านค่า upload key จาก android/key.properties (ห้าม commit – ดู key.properties.example)
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -36,10 +46,24 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Ch8 จะเปลี่ยนเป็น upload key
-            signingConfig = signingConfigs.getByName("debug")
+            // มี key.properties → เซ็นด้วย upload key (อัปโหลด Google Play ได้)
+            // ไม่มี → ใช้ debug key ให้ flutter run --release ทดสอบบนเครื่องได้
+            signingConfig =
+                if (keystorePropertiesFile.exists()) signingConfigs.getByName("release")
+                else signingConfigs.getByName("debug")
         }
     }
 }

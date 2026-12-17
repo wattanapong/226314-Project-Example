@@ -16,6 +16,7 @@
 ```
 app/      แอป Flutter (Android)
 server/   REST API ของ mobile.antcv.org (Node.js + Express + PostgreSQL) – เริ่มที่ tag ch5-api
+docs/     เอกสารประกอบ เช่น docs/release (บท 8)
 ```
 
 ## Tag ตามบท

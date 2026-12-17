@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../config.dart';
 import '../../data/local_db.dart';
 import '../../data/loyalty_repository.dart';
 import '../../models/loyalty_card.dart';
@@ -86,7 +88,13 @@ class SettingsPage extends StatelessWidget {
                 : 'ยังไม่ได้ตั้งค่า Firebase (google-services.json)'),
           ),
           const Divider(height: 32),
-          const ListTile(leading: Icon(Icons.info_outline), title: Text('เวอร์ชัน'), trailing: Text('1.0.0')),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('นโยบายความเป็นส่วนตัว'),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => launchUrl(Uri.parse(privacyPolicyUrl), mode: LaunchMode.externalApplication),
+          ),
+          const ListTile(leading: Icon(Icons.info_outline), title: Text('เวอร์ชัน'), trailing: Text(appVersion)),
         ],
       ),
     );
