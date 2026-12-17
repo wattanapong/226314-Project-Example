@@ -27,6 +27,7 @@ class Shop {
   final String? imageUrl;
   final ShopStatus status;
   final List<Program> programs; // สรุปกติกา (หน้ารายการร้าน)
+  final String? ownerName; // admin เห็นชื่อเจ้าของร้าน
 
   const Shop({
     required this.id,
@@ -41,6 +42,7 @@ class Shop {
     this.imageUrl,
     this.status = ShopStatus.approved,
     this.programs = const [],
+    this.ownerName,
   });
 
   factory Shop.fromJson(Map<String, dynamic> json) => Shop(
@@ -62,6 +64,7 @@ class Shop {
           for (final p in (json['programs'] as List<dynamic>? ?? const []))
             Program.fromJson({'shop_id': json['id'], ...(p as Map<String, dynamic>)}),
         ],
+        ownerName: json['owner_name'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
