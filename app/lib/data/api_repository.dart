@@ -105,6 +105,12 @@ class ApiRepository implements LoyaltyRepository {
   @override
   Future<void> logout() => _clearLocal();
 
+  @override
+  Future<void> registerDevice(String token) => api.post('/api/me/devices', {'token': token, 'platform': 'android'});
+
+  @override
+  Future<void> unregisterDevice(String token) => api.delete('/api/me/devices', {'token': token});
+
   // ---------- Customer ----------
   @override
   Future<List<Shop>> getShops({String? query, String? category}) async =>

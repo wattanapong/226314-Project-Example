@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/loyalty_repository.dart';
 import '../models/member.dart';
+import '../services/push_service.dart';
 
 /// สถานะการเข้าสู่ระบบของทั้งแอป (ChangeNotifier + Provider)
 /// - หน้าจอใช้ context.watch<AuthState>() เพื่อ rebuild เมื่อผู้ใช้เปลี่ยน
@@ -19,6 +20,7 @@ class AuthState extends ChangeNotifier {
   Future<void> init() async {
     try {
       _user = await Repo.instance.restoreSession();
+      if (_user != null) PushService.instance.registerDevice(); // บท 7 (ไม่ต้องรอ)
     } catch (e) {
       debugPrint('restore session failed: $e'); // ไม่มีเน็ต/ token หมดอายุ → ไปหน้า Login
       _user = null;
@@ -37,11 +39,13 @@ class AuthState extends ChangeNotifier {
   Future<void> login(String email, String pass) async {
     _user = await Repo.instance.login(email, pass);
     notifyListeners();
+    PushService.instance.registerDevice();
   }
 
   Future<void> register({required String name, required String email, required String pass}) async {
     _user = await Repo.instance.register(name: name, email: email, pass: pass);
     notifyListeners();
+    PushService.instance.registerDevice();
   }
 
   /// โหลดข้อมูลผู้ใช้ใหม่ (เช่น admin อนุมัติร้านแล้ว role เปลี่ยนเป็น seller)
@@ -57,6 +61,7 @@ class AuthState extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await PushService.instance.unregisterDevice(); // ต้องทำก่อนลบ token ของ API
     await Repo.instance.logout();
     _user = null;
     notifyListeners();

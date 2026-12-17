@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../data/local_db.dart';
 import '../../data/loyalty_repository.dart';
 import '../../models/loyalty_card.dart';
+import '../../services/notification_service.dart';
+import '../../state/settings_state.dart';
 import '../../widgets/async_view.dart';
 import '../../widgets/common.dart';
 import '../../widgets/stamp_progress.dart';
@@ -40,7 +43,17 @@ class CardsPage extends StatelessWidget {
           ),
           Expanded(
             child: AsyncView<List<LoyaltyCard>>(
-        load: Repo.instance.getMyCards,
+        load: () async {
+          final settings = context.read<SettingsState>(); // อ่านก่อน await
+          final cards = await Repo.instance.getMyCards();
+          // บท 7: ตั้งเตือนรายวันในเครื่องถ้ามีรางวัลรอแลก (ทำงานแม้ปิดแอป/ไม่มีเน็ต)
+          await NotificationService.instance.syncRewardReminder(
+            cards,
+            enabled: settings.rewardReminder,
+            time: settings.reminderTime,
+          );
+          return cards;
+        },
         builder: (context, cards, reload) {
           if (cards.isEmpty) {
             return const EmptyView(

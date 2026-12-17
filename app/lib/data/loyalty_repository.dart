@@ -27,6 +27,9 @@ abstract class LoyaltyRepository {
   Future<void> changePassword(String oldPass, String newPass);
   Future<void> deleteAccount(String pass);
   Future<void> logout();
+  /// บท 7: FID (Firebase Installation ID) ของเครื่องนี้ (server ใช้ส่ง push)
+  Future<void> registerDevice(String token);
+  Future<void> unregisterDevice(String token);
 
   // ---------- Customer ----------
   Future<List<Shop>> getShops({String? query, String? category});

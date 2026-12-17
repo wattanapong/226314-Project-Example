@@ -22,6 +22,10 @@ dependencies:
   mobile_scanner: ^7.5.1     # บท 6: สแกน QR ด้วยกล้อง
   qr_flutter: ^4.1.0         # บท 6: วาด QR สมาชิก
   permission_handler: ^12.0.1 # บท 6: ขอสิทธิ์กล้อง
+  firebase_core: ^5.1.0       # บท 7: Firebase
+  firebase_messaging: ^17.0.1 # บท 7: Push (Online notification)
+  flutter_local_notifications: ^22.3.3 # บท 7: แจ้งเตือนในเครื่อง (Offline)
+  timezone: ^0.11.2           # บท 7: ตั้งเวลาแจ้งเตือนตามเขตเวลา
 
 dev_dependencies:
   flutter_test:

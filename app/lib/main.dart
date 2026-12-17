@@ -6,6 +6,8 @@ import 'config.dart';
 import 'data/api_repository.dart';
 import 'data/loyalty_repository.dart';
 import 'services/api_client.dart';
+import 'services/notification_service.dart';
+import 'services/push_service.dart';
 import 'state/auth_state.dart';
 import 'state/settings_state.dart';
 
@@ -18,6 +20,10 @@ Future<void> main() async {
   if (!useMock) {
     Repo.instance = ApiRepository(ApiClient(onUnauthorized: auth.sessionExpired));
   }
+
+  // บท 7: แจ้งเตือนในเครื่อง + push (ถ้ายังไม่ตั้งค่า Firebase แอปยังทำงานได้ปกติ)
+  await NotificationService.instance.init();
+  await PushService.instance.init();
 
   runApp(
     MultiProvider(

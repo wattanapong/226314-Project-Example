@@ -211,6 +211,12 @@ class MockRepository implements LoyaltyRepository {
     _current = null;
   }
 
+  @override
+  Future<void> registerDevice(String token) async {}
+
+  @override
+  Future<void> unregisterDevice(String token) async {}
+
   // ---------- Customer ----------
   @override
   Future<List<Shop>> getShops({String? query, String? category}) async {
