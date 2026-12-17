@@ -1,0 +1,47 @@
+# 226314-Project-Example – Loyalty Shop (ร้านค้าสะสมแต้ม)
+
+แอปตัวอย่างของวิชา **226314 Mobile Software Development** มหาวิทยาลัยพะเยา
+สร้างทีละบทเหมือนโปรเจคของนิสิต แต่ละบทติด **git tag** ให้ย้อนดูโค้ด ณ จุดนั้นได้
+
+ร้านค้าเปิดร้านในแอป แล้วกำหนดกติกาสะสมแต้มเองได้ เช่น *หมาล่าไม้ละ 5 บาท ซื้อครบ 20 ไม้ แถม 1 ไม้ (สะสมยอดได้)*
+ลูกค้าแสดง QR ของตัวเอง ผู้ขายสแกนเพื่อ **grant การซื้อ** หรือ **แลกรางวัล** และลูกค้าได้รับแจ้งเตือนทันที
+
+| สิทธิ์ | ทำอะไรได้ |
+|---|---|
+| **customer** | ค้นหาร้าน, ดูกติกา, บัตรสะสมแต้ม + ประวัติ, QR สมาชิก, แจ้งเตือน, ขอเปิดร้าน |
+| **seller** | จัดการร้าน/สินค้า/กติกาแลกแต้ม, สแกน QR → ให้แต้ม/แลกรางวัล, ดูลูกค้าและประวัติ |
+| **admin** | อนุมัติร้าน, จัดการผู้ใช้และสิทธิ์, สถิติ, ส่งประกาศ (push) |
+
+## โครงสร้าง repo
+```
+app/      แอป Flutter (Android)
+server/   REST API ของ mobile.antcv.org (Node.js + Express + PostgreSQL) – เริ่มที่ tag ch5-api
+```
+
+## Tag ตามบท
+| Tag | บท | สิ่งที่เพิ่ม |
+|---|---|---|
+| `ch1-setup` | 1 Intro & Setup | สร้างโปรเจค, applicationId, ไอคอน, FVM |
+| `ch2-dart` | 2 Dart & Flutter | model + กติกาคำนวณแต้มด้วย Dart ล้วน + unit test |
+| `ch3-layout` | 3 UX/UI + Widgets | ธีม/ฟอนต์ไทย, ทุกหน้าจอ 3 สิทธิ์ด้วยข้อมูลจำลอง, หน้ารวมหน้าจอ |
+| `ch4-navigation` | 4 Navigation & State | go_router, แท็บแยกตามสิทธิ์ (StatefulShellRoute), redirect ตาม login, Provider |
+| `ch5-api` | 5 REST API & Auth | server จริง, dio + token, Register/Login/Forgot/ลบบัญชี, CRUD ทุกสิทธิ์ |
+| `ch6-device` | 6 Local Data & Device | SQLite cache ใช้งาน offline, shared_preferences, สแกน QR (กล้อง + permission) |
+| `ch7-notification` | 7 Notification | Local notification (ตั้งเวลา) + FCM push จาก server |
+| `ch8-release` | 8 Release | signing, .aab, privacy policy, ลบบัญชีผ่านเว็บ, พร้อมขึ้น Google Play |
+
+```bash
+git clone <url> 226314-Project-Example
+cd 226314-Project-Example
+git tag                      # ดู tag ทั้งหมด
+git checkout ch3-layout      # ย้อนไปดูโค้ดบท 3
+git diff ch3-layout ch4-navigation -- app/lib   # ดูว่าบท 4 เปลี่ยนอะไร
+git checkout main            # กลับมาเวอร์ชันล่าสุด
+```
+
+## รันแอป
+```bash
+cd app
+fvm install && fvm flutter pub get
+fvm flutter run
+```
