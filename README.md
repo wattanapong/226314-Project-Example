@@ -49,6 +49,8 @@ fvm flutter run
 
 ## Server (ตั้งแต่ tag `ch5-api`)
 แอปเรียก `https://mobile.antcv.org` (ดู [server/API.md](server/API.md)) – รัน server บนเครื่องตัวเองได้ตาม [server/README.md](server/README.md)
+
+> server ที่ deploy จริงแยกเป็น repo **226314-mobile.antcv.org** (โค้ดเดียวกับโฟลเดอร์ `server/` ณ tag `ch5-api`) – แก้ server ที่ repo นั้นเป็นหลัก
 ```bash
 fvm flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000   # Emulator → localhost ของคอมพิวเตอร์
 fvm flutter run --dart-define=USE_MOCK=true                        # ไม่ต่อ server ใช้ข้อมูลจำลอง
