@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../config.dart';
 import '../data/app_exception.dart';
+import '../data/local_db.dart';
 import 'token_storage.dart';
 
 /// ตัวเรียก REST API กลางของแอป (dio)
@@ -50,6 +51,7 @@ class ApiClient {
   Future<Map<String, dynamic>> _send(Future<Response<dynamic>> Function() request) async {
     try {
       final res = await request();
+      LocalDb.offline.value = false; // ต่อ server ได้
       return Map<String, dynamic>.from(res.data as Map);
     } on DioException catch (e) {
       throw _toAppException(e);
@@ -59,6 +61,8 @@ class ApiClient {
   AppException _toAppException(DioException e) {
     final status = e.response?.statusCode;
     final data = e.response?.data;
+    // ไม่มี response เลย = ออฟไลน์/ต่อ server ไม่ได้
+    LocalDb.offline.value = e.response == null;
     if (status == 401) onUnauthorized?.call();
     if (data is Map && data['message'] != null) {
       return AppException(data['message'].toString(), statusCode: status);

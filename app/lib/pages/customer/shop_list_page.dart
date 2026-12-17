@@ -35,6 +35,11 @@ class _ShopListPageState extends State<ShopListPage> {
         title: const Text('ร้านค้า'),
         actions: [
           IconButton(
+            tooltip: 'ร้านโปรด',
+            icon: const Icon(Icons.favorite_border),
+            onPressed: () => context.push('/favorites'),
+          ),
+          IconButton(
             tooltip: 'แจ้งเตือน',
             icon: const Icon(Icons.notifications_outlined),
             onPressed: () => context.go('/notifications'), // สลับไปแท็บแจ้งเตือน

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'router.dart';
 import 'state/auth_state.dart';
+import 'state/settings_state.dart';
 import 'theme.dart';
 
 class LoyaltyApp extends StatefulWidget {
@@ -23,6 +24,7 @@ class _LoyaltyAppState extends State<LoyaltyApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      themeMode: context.watch<SettingsState>().themeMode, // บท 6: จำธีมที่ผู้ใช้เลือก
       routerConfig: _router,
     );
   }

@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- บท 5: release build ต้องประกาศเอง (debug มีให้อัตโนมัติ) -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- บท 6: Dangerous permission – ต้องขอผู้ใช้ตอน runtime (สแกน QR) -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
 
     <application
         android:label="Loyalty Shop"

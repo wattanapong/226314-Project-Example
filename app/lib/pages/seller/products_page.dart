@@ -54,8 +54,13 @@ class _ProductsPageState extends State<ProductsPage> {
                 ),
                 confirmDismiss: (_) => confirmDialog(context, title: 'ลบสินค้า?', message: p.name, ok: 'ลบ'),
                 onDismissed: (_) async {
-                  await Repo.instance.deleteProduct(p.id);
-                  if (mounted) setState(() => _version++);
+                  setState(() => d.products.removeAt(i)); // เอาออกจาก list ทันที (sync) ก่อน await
+                  try {
+                    await Repo.instance.deleteProduct(p.id);
+                  } catch (e) {
+                    if (context.mounted) showMessage(context, '$e', error: true);
+                    if (mounted) setState(() => _version++); // ลบไม่สำเร็จ → โหลดใหม่
+                  }
                 },
                 child: ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.fastfood)),

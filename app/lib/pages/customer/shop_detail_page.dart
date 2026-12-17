@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../data/local_db.dart';
 import '../../data/loyalty_repository.dart';
 import '../../models/results.dart';
+import '../../models/shop.dart';
 import '../../utils/format.dart';
 import '../../widgets/async_view.dart';
 import '../../widgets/common.dart';
@@ -39,6 +41,7 @@ class ShopDetailPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    _FavoriteButton(shop: d.shop),
                   ],
                 ),
               ),
@@ -80,6 +83,47 @@ class ShopDetailPage extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// ปุ่มหัวใจ: บันทึก/ลบร้านโปรดใน SQLite (บท 6)
+class _FavoriteButton extends StatefulWidget {
+  const _FavoriteButton({required this.shop});
+  final Shop shop;
+
+  @override
+  State<_FavoriteButton> createState() => _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State<_FavoriteButton> {
+  bool? _isFavorite; // null = กำลังอ่านจากฐานข้อมูล
+
+  @override
+  void initState() {
+    super.initState();
+    LocalDb.instance.getFavorite(widget.shop.id).then((f) {
+      if (mounted) setState(() => _isFavorite = f != null);
+    });
+  }
+
+  Future<void> _toggle() async {
+    if (_isFavorite == true) {
+      await LocalDb.instance.deleteFavorite(widget.shop.id);
+    } else {
+      await LocalDb.instance.saveFavorite(widget.shop);
+    }
+    if (!mounted) return;
+    setState(() => _isFavorite = !(_isFavorite ?? false));
+    showMessage(context, _isFavorite! ? 'เพิ่มในร้านโปรดแล้ว' : 'นำออกจากร้านโปรดแล้ว');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton.filledTonal(
+      tooltip: 'ร้านโปรด',
+      onPressed: _isFavorite == null ? null : _toggle,
+      icon: Icon(_isFavorite == true ? Icons.favorite : Icons.favorite_border),
     );
   }
 }

@@ -16,6 +16,12 @@ dependencies:
   provider: ^6.1.5     # บท 4: แชร์ state (ผู้ใช้ที่ login) ทั้งแอป
   dio: ^5.9.0          # บท 5: เรียก REST API
   flutter_secure_storage: ^11.2.0 # บท 5: เก็บ token แบบเข้ารหัส
+  sqflite: ^2.4.2      # บท 6: ฐานข้อมูล SQLite ในเครื่อง
+  path: ^1.9.1
+  shared_preferences: ^2.5.3 # บท 6: ค่าตั้งค่าเล็ก ๆ
+  mobile_scanner: ^7.5.1     # บท 6: สแกน QR ด้วยกล้อง
+  qr_flutter: ^4.1.0         # บท 6: วาด QR สมาชิก
+  permission_handler: ^12.0.1 # บท 6: ขอสิทธิ์กล้อง
 
 dev_dependencies:
   flutter_test:

@@ -20,6 +20,7 @@ import 'pages/auth/register_page.dart';
 import 'pages/auth/splash_page.dart';
 import 'pages/customer/card_detail_page.dart';
 import 'pages/customer/cards_page.dart';
+import 'pages/customer/favorites_page.dart';
 import 'pages/customer/member_qr_page.dart';
 import 'pages/customer/notifications_page.dart';
 import 'pages/customer/shop_detail_page.dart';
@@ -138,6 +139,7 @@ GoRouter createRouter(AuthState auth) {
       GoRoute(path: '/shop/:id', builder: (_, s) => ShopDetailPage(shopId: _id(s))),
       GoRoute(path: '/card/:id', builder: (_, s) => CardDetailPage(cardId: _id(s))),
       GoRoute(path: '/qr', builder: (_, _) => const MemberQrPage()),
+      GoRoute(path: '/favorites', builder: (_, _) => const FavoritesPage()),
       GoRoute(path: '/open-shop', builder: (_, _) => const ShopFormPage()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
       GoRoute(path: '/profile/edit', builder: (_, _) => const EditProfilePage()),

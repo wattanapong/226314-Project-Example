@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/admin_stats.dart';
 import '../models/app_notification.dart';
 import '../models/loyalty_card.dart';
@@ -9,6 +13,7 @@ import '../models/results.dart';
 import '../models/shop.dart';
 import '../services/api_client.dart';
 import 'app_exception.dart';
+import 'local_db.dart';
 import 'loyalty_repository.dart';
 
 /// แหล่งข้อมูลจริง: REST API ของ mobile.antcv.org (สเปกเต็มดู server/API.md)
@@ -23,20 +28,42 @@ class ApiRepository implements LoyaltyRepository {
   Map<String, dynamic> _map(Map<String, dynamic> json, String key) => json[key] as Map<String, dynamic>;
 
   // ---------- Auth ----------
+  /// บท 6: จำข้อมูลผู้ใช้ล่าสุดไว้ใน shared_preferences → เปิดแอปตอนไม่มีเน็ตก็ยังเข้าได้
+  static const _lastMemberKey = 'last_member';
+
+  Future<Member> _rememberMember(Member m) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_lastMemberKey, jsonEncode(m.toJson()));
+    return m;
+  }
+
   @override
   Future<Member?> restoreSession() async {
     if (await api.tokens.read() == null) return null;
     try {
       return await me();
     } on AppException catch (e) {
-      if (e.isUnauthorized) await api.tokens.delete(); // token หมดอายุ
-      rethrow;
+      if (e.isUnauthorized) {
+        await api.tokens.delete(); // token หมดอายุ
+        rethrow;
+      }
+      if (e.statusCode != null) rethrow;
+      // ออฟไลน์: ใช้ข้อมูลผู้ใช้ล่าสุดที่จำไว้
+      final saved = (await SharedPreferences.getInstance()).getString(_lastMemberKey);
+      if (saved == null) rethrow;
+      return Member.fromJson(jsonDecode(saved) as Map<String, dynamic>);
     }
   }
 
   Future<Member> _saveSession(Map<String, dynamic> res) async {
     await api.tokens.write(res['token'] as String);
-    return Member.fromJson(_map(res, 'member'));
+    return _rememberMember(Member.fromJson(_map(res, 'member')));
+  }
+
+  Future<void> _clearLocal() async {
+    await api.tokens.delete();
+    await (await SharedPreferences.getInstance()).remove(_lastMemberKey);
+    await LocalDb.instance.clearAll(); // ไม่ทิ้งข้อมูลส่วนตัวไว้ในเครื่อง
   }
 
   @override
@@ -59,7 +86,7 @@ class ApiRepository implements LoyaltyRepository {
       api.post('/api/auth/reset', {'email': email, 'code': code, 'pass': pass});
 
   @override
-  Future<Member> me() async => Member.fromJson(_map(await api.get('/api/auth/me'), 'member'));
+  Future<Member> me() async => _rememberMember(Member.fromJson(_map(await api.get('/api/auth/me'), 'member')));
 
   @override
   Future<Member> updateProfile({String? name, String? phone}) async =>
@@ -72,11 +99,11 @@ class ApiRepository implements LoyaltyRepository {
   @override
   Future<void> deleteAccount(String pass) async {
     await api.delete('/api/auth/me', {'pass': pass});
-    await api.tokens.delete();
+    await _clearLocal();
   }
 
   @override
-  Future<void> logout() => api.tokens.delete();
+  Future<void> logout() => _clearLocal();
 
   // ---------- Customer ----------
   @override
@@ -94,15 +121,33 @@ class ApiRepository implements LoyaltyRepository {
   }
 
   @override
-  Future<List<LoyaltyCard>> getMyCards() async => _list(await api.get('/api/me/cards'), 'cards', LoyaltyCard.fromJson);
+  Future<List<LoyaltyCard>> getMyCards() async {
+    try {
+      final cards = _list(await api.get('/api/me/cards'), 'cards', LoyaltyCard.fromJson);
+      await LocalDb.instance.saveCards(cards); // เก็บสำเนาไว้ใช้ตอนออฟไลน์
+      return cards;
+    } on AppException catch (e) {
+      if (e.statusCode != null) rethrow; // server ตอบ error จริง ไม่ใช่ปัญหาเน็ต
+      final cached = await LocalDb.instance.getCachedCards();
+      if (cached.isEmpty) rethrow;
+      return cached;
+    }
+  }
 
   @override
   Future<CardDetail> getCard(int id) async {
-    final res = await api.get('/api/me/cards/$id');
-    return CardDetail(
-      card: LoyaltyCard.fromJson(_map(res, 'card')),
-      transactions: _list(res, 'transactions', PointTransaction.fromJson),
-    );
+    try {
+      final res = await api.get('/api/me/cards/$id');
+      return CardDetail(
+        card: LoyaltyCard.fromJson(_map(res, 'card')),
+        transactions: _list(res, 'transactions', PointTransaction.fromJson),
+      );
+    } on AppException catch (e) {
+      if (e.statusCode != null) rethrow;
+      final cached = (await LocalDb.instance.getCachedCards()).where((c) => c.id == id);
+      if (cached.isEmpty) rethrow;
+      return CardDetail(card: cached.first); // ออฟไลน์: ไม่มีประวัติ แต่เห็นแต้มล่าสุด
+    }
   }
 
   @override

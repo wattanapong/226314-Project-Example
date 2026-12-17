@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/local_db.dart';
 import '../../data/loyalty_repository.dart';
 import '../../models/loyalty_card.dart';
 import '../../widgets/async_view.dart';
@@ -24,7 +25,21 @@ class CardsPage extends StatelessWidget {
           ),
         ],
       ),
-      body: AsyncView<List<LoyaltyCard>>(
+      body: Column(
+        children: [
+          // บท 6: แถบแจ้งเมื่อแสดงข้อมูลจาก SQLite เพราะต่อ server ไม่ได้
+          ValueListenableBuilder<bool>(
+            valueListenable: LocalDb.offline,
+            builder: (context, offline, _) => offline
+                ? MaterialBanner(
+                    leading: const Icon(Icons.wifi_off),
+                    content: const Text('ออฟไลน์ – แสดงข้อมูลล่าสุดที่บันทึกไว้ในเครื่อง'),
+                    actions: [const SizedBox.shrink()],
+                  )
+                : const SizedBox.shrink(),
+          ),
+          Expanded(
+            child: AsyncView<List<LoyaltyCard>>(
         load: Repo.instance.getMyCards,
         builder: (context, cards, reload) {
           if (cards.isEmpty) {
@@ -46,6 +61,9 @@ class CardsPage extends StatelessWidget {
             ),
           );
         },
+            ),
+          ),
+        ],
       ),
     );
   }
